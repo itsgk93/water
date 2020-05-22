@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1039742281740",
+    "firebase_url": "https://water-94881.firebaseio.com",
+    "project_id": "water-94881",
+    "storage_bucket": "water-94881.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1039742281740:android:4ce41b2c3d8766d9bf6629",
+        "android_client_info": {
+          "package_name": "com.app.water"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1039742281740-ih46bvtsg5h14ql0iq7to1dba7pbmr6b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.water",
+            "certificate_hash": "6d1c85699fef5c5d4fe56fa38b74c76feb3802e9"
+          }
+        },
+        {
+          "client_id": "1039742281740-qd8tt4r056rpopbed8fpa1ra1qminbrd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2hyVi9NKeVF0KwKdNGTPYWfcJpSBuHPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1039742281740-qd8tt4r056rpopbed8fpa1ra1qminbrd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
