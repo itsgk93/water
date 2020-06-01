@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:water/screens/home.dart';
-import 'package:water/screens/login_screen.dart';
-import 'package:water/screens/otp.dart';
-import 'package:water/screens/products.dart';
-import 'package:water/screens/test.dart';
+import 'package:water/screens/home/index.dart';
+import 'package:water/screens/login/login_screen.dart';
+import 'package:water/screens/login/otp.dart';
+import 'package:water/screens/address/address.dart';
+import 'package:water/screens/products/products.dart';
 // import 'package:poc/tts.dart';
 
 class WaterRouter {
@@ -25,9 +25,9 @@ class WaterRouter {
         return MaterialPageRoute(
           builder: (_) => Products(),
         );
-        case 'test':
+      case 'address':
         return MaterialPageRoute(
-          builder: (_) => Test(),
+          builder: (_) => Address(),
         );
       default:
         return MaterialPageRoute(

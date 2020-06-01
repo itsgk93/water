@@ -7,9 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:gradient_text/gradient_text.dart';
-import 'package:water/screens/bezier.dart';
-import 'package:water/screens/home.dart';
-import 'package:water/screens/otp.dart';
+import 'package:water/screens/login/bezier.dart';
+import 'package:water/screens/login/otp.dart';
 import 'package:water/utilities/data.dart';
 
 class LoginScreen extends StatefulWidget {

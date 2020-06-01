@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:water/screens/home.dart';
+import 'package:water/screens/home/index.dart';
 import 'package:water/utilities/data.dart';
 
 class OTP extends StatefulWidget {

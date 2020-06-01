@@ -3,14 +3,21 @@ import 'dart:ui';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:water/screens/cardSlider.dart';
-import 'package:water/screens/navMenu.dart';
-import 'package:water/screens/vendorCard.dart';
+import 'package:water/screens/address/area.dart';
+import 'package:water/screens/home/cardSlider.dart';
+import 'package:water/core/navMenu.dart';
+import 'package:water/screens/home/vendorCard.dart';
+import 'package:water/utilities/data.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   final FirebaseUser user;
   Home({this.user});
 
+  @override
+  _HomeState createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   @override
@@ -37,13 +44,8 @@ class Home extends StatelessWidget {
               }
             },
           ),
-          title: Container(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Sector 46, Gurgaon',
-              style: TextStyle(fontSize: 13, color: Colors.black87),
-            ),
-          ),
+          title:
+              Container(alignment: Alignment.centerLeft, child: AreaModule()),
           actions: <Widget>[
             IconButton(
               icon: Icon(
@@ -52,7 +54,7 @@ class Home extends StatelessWidget {
               ),
               splashColor: Colors.black,
               onPressed: () {
-                Navigator.of(context).pushNamed('login');
+                Navigator.of(context).pushNamed('address');
               },
             ),
           ],
@@ -63,14 +65,35 @@ class Home extends StatelessWidget {
         padding: EdgeInsets.only(bottom: 20),
         child: Column(
           children: <Widget>[
-            // Card(
-            //   margin: EdgeInsets.all(0),
-            //   // elevation: 5,
-            //   child:
-            CardSlider(),
+            // Container(
+            //   margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
+            //   height: 40,
+            //   decoration: BoxDecoration(
+            //     border: Border.all(
+            //       color: Colors.black26,
+            //     ),
+            //   ),
+            //   child: Row(
+            //     children: <Widget>[
+            //       SizedBox(
+            //         width: 10,
+            //       ),
+            //       Expanded(
+            //           child: TextField(
+            //         autofocus: true,
+            //         decoration: InputDecoration(
+            //           hintText: "Search Items...",
+            //           border: InputBorder.none,
+            //           hintStyle: TextStyle(color: Colors.black26),
+            //         ),
+            //         style: TextStyle(color: Colors.black, fontSize: 16.0),
+            //       )),
+            //       Icon(Icons.search),
+            //     ],
+            //   ),
             // ),
+            CardSlider(),
             Container(
-              // color: Colors.white,s
               alignment: Alignment.centerLeft,
               margin: EdgeInsets.fromLTRB(15, 15, 10, 5),
               child: Text(
@@ -84,7 +107,6 @@ class Home extends StatelessWidget {
             ClipRRect(
                 borderRadius: BorderRadius.circular(40),
                 child: Container(
-                  // color: Colors.indigo.shade100,
                   padding: EdgeInsets.all(10),
                   margin: EdgeInsets.fromLTRB(5, 10, 5, 5),
                   height: MediaQuery.of(context).size.height * .63,

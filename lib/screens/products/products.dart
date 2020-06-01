@@ -2,8 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:water/screens/itemsCard.dart';
-import 'package:water/screens/modalSheet.dart';
+import 'package:water/screens/products/itemsCard.dart';
+import 'package:water/screens/cart/modalSheet.dart';
+import 'package:water/utilities/data.dart';
 
 class Products extends StatefulWidget {
   @override
@@ -11,7 +12,6 @@ class Products extends StatefulWidget {
 }
 
 class _ProductsState extends State<Products> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
   num totalAmount = 0;
   num totalItems = 0;
 
@@ -66,10 +66,10 @@ class _ProductsState extends State<Products> {
             child: Column(
               children: <Widget>[
                 Container(
-                  // color: Colors.white,
+                  color: Colors.white,
                   alignment: Alignment.centerLeft,
-                  margin: EdgeInsets.all(10),
-                  padding: EdgeInsets.fromLTRB(10, 20, 10, 10),
+                  padding: EdgeInsets.all(10),
+                  margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
                   child: Column(
                     children: <Widget>[
                       Container(
@@ -155,26 +155,30 @@ class _ProductsState extends State<Products> {
                 ),
                 Container(
                   color: Colors.black12,
-
-                  // margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
+                  margin: EdgeInsets.only(bottom: 20),
                   height: MediaQuery.of(context).size.height * .8,
                   child: ListView(
                     physics: AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: 200),
                     shrinkWrap: false,
                     primary: false,
                     scrollDirection: Axis.vertical,
-                    children: <Widget>[
-                      ItemCard('Bisleri', 80, 'assets/images/bisleri.jpg',
-                          addAmount, addItems),
-                      ItemCard('Jal Pure', 50, 'assets/images/jal.png',
-                          addAmount, addItems),
-                      ItemCard('Kinley', 70, 'assets/images/kinley.jpg',
-                          addAmount, addItems),
-                      ItemCard('Local', 40, 'assets/images/local.png',
-                          addAmount, addItems),
-                      ItemCard('AquaSmart', 40, 'assets/images/local.png',
-                          addAmount, addItems),
-                    ],
+                    children: products != null
+                        ? products
+                            .map<Widget>((item) {
+                              // final title =
+                              //     catData.title.toLowerCase().replaceAll(" ", "-");
+                              return ItemCard(
+                                  item['itemName'],
+                                  item['price'],
+                                  item['url'],
+                                  addAmount,
+                                  addItems,
+                                  item['quantity']);
+                            })
+                            .where((child) => child != null)
+                            .toList()
+                        : null,
                   ),
                 ),
                 // Container(
@@ -183,9 +187,8 @@ class _ProductsState extends State<Products> {
               ],
             ),
           ),
-          totalItems == 0
-              ? Container()
-              : Positioned(
+          totalItems != 0
+              ? Positioned(
                   bottom: 0,
                   height: 100,
                   width: MediaQuery.of(context).size.width,
@@ -200,8 +203,8 @@ class _ProductsState extends State<Products> {
                         ),
                         RaisedButton(
                           onPressed: () {
-                            // modalBottomSheetMenu(context);
-                            Navigator.pushNamed(context, 'test');
+                            modalBottomSheetMenu(context);
+                            // Navigator.pushNamed(context, 'test');
                           },
                           color: Colors.white,
                           shape: StadiumBorder(),
@@ -228,6 +231,7 @@ class _ProductsState extends State<Products> {
                         ])), // color: Colors.deepOrange.shade500,
                   ),
                 )
+              : Container()
         ],
       ),
     );

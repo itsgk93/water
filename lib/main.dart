@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:water/screens/home.dart';
-import 'package:water/screens/login_screen.dart';
-import 'package:water/utilities/router.dart';
+import 'package:water/screens/home/index.dart';
+// import 'package:water/screens/login_screen.dart';
+import 'package:water/core/router.dart';
 // import 'package:water/screens/login_screen.dart';
 
 void main() => runApp(MyApp());
