@@ -6,8 +6,8 @@ List<DropdownMenuItem<Area>> _dropdownMenuItems;
 Area _selectedArea;
 
 class AreaModule extends StatefulWidget {
-  Function areaChange;
-  String defaultArea;
+  final Function areaChange;
+  final String defaultArea;
   AreaModule({this.areaChange, this.defaultArea});
 
   @override
@@ -24,8 +24,6 @@ class _AreaModuleState extends State<AreaModule> {
             .firstWhere((element) => element.value.name == widget.defaultArea)
             .value
         : _dropdownMenuItems[0].value;
-    // widget.areaChange(_selectedArea.name);
-    // onChangeDropdownItem(_selectedArea);
   }
 
   List<DropdownMenuItem<Area>> buildDropdownMenuItems(List areas) {
@@ -34,12 +32,15 @@ class _AreaModuleState extends State<AreaModule> {
       items.add(
         DropdownMenuItem(
           value: area,
-          child: Text(
-            area.name,
-            style: TextStyle(
-                fontSize: 14,
-                color: Colors.black87,
-                fontWeight: FontWeight.w500),
+          child: Container(
+            padding: EdgeInsets.all(0),
+            child: Text(
+              area.name,
+              style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w500),
+            ),
           ),
         ),
       );
@@ -60,6 +61,7 @@ class _AreaModuleState extends State<AreaModule> {
       alignment: Alignment.centerLeft,
       child: DropdownButton(
         isExpanded: true,
+        // itemHeight: 40,
         value: _selectedArea,
         items: _dropdownMenuItems,
         onChanged: onChangeDropdownItem,

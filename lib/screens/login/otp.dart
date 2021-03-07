@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:water/screens/home/index.dart';
+import 'package:water/screens/login/modalSheet.dart';
 import 'package:water/utilities/data.dart';
 
 class OTP extends StatefulWidget {
@@ -185,7 +187,7 @@ class OTPState extends State<OTP> {
     ];
 
     return new Scaffold(
-      resizeToAvoidBottomPadding: false,
+      // resizeToAvoidBottomPadding: false,
       appBar: AppBar(
         brightness: Brightness.light,
         title: Text(
@@ -531,12 +533,9 @@ class OTPState extends State<OTP> {
     FirebaseUser user = result.user;
 
     if (user != null) {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => Home(
-                    user: user,
-                  )));
+      waterUser = user;
+      // _auth.createUserWithEmailAndPassword(email: null, password: null).
+      modalBottomSheetMenu(context, user, _auth);
     }
   }
 }

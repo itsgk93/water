@@ -45,18 +45,18 @@ class _ProductsState extends State<Products> {
               Navigator.pop(context);
             },
           ),
-          actions: <Widget>[
-            IconButton(
-              icon: Icon(
-                Icons.search,
-                color: Colors.grey.shade800,
-              ),
-              splashColor: Colors.black,
-              onPressed: () {
-                // Navigator.of(context).pushNamed('/');
-              },
-            ),
-          ],
+          // actions: <Widget>[
+          //   IconButton(
+          //     icon: Icon(
+          //       Icons.search,
+          //       color: Colors.grey.shade800,
+          //     ),
+          //     splashColor: Colors.black,
+          //     onPressed: () {
+          //       // Navigator.of(context).pushNamed('/');
+          //     },
+          //   ),
+          // ],
         ),
       ),
       body: Stack(
@@ -204,7 +204,7 @@ class _ProductsState extends State<Products> {
                         RaisedButton(
                           onPressed: () {
                             modalBottomSheetMenu(context);
-                            // Navigator.pushNamed(context, 'test');
+                            // Navigator.pushNamed(context, 'cart');
                           },
                           color: Colors.white,
                           shape: StadiumBorder(),

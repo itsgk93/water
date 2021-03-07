@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:water/utilities/data.dart';
 
 class NavigationPanel extends StatefulWidget {
   @override
@@ -9,14 +10,20 @@ class NavigationPanel extends StatefulWidget {
 
 class _NavigationPanelState extends State<NavigationPanel> {
   final _x = [
-    new NavigationItem(name: 'Home', routeName: 'home', icon: Icons.home),
+    new NavigationItem(name: 'HOME', routeName: 'home', icon: Icons.home),
     new NavigationItem(
-        name: 'My Addresses', routeName: '/', icon: Icons.ac_unit),
+        name: 'MY ADDRESS', routeName: 'address', icon: Icons.pin_drop),
     new NavigationItem(
-        name: 'My Orders', routeName: '/', icon: Icons.access_time),
+        name: 'MY ORDERS', routeName: '/', icon: Icons.chrome_reader_mode),
+    new NavigationItem(
+        name: 'ABOUT US', routeName: 'aboutus', icon: Icons.business),
+    new NavigationItem(
+        name: 'SUPPORT ', routeName: 'support', icon: Icons.contact_phone),
   ];
 
   int _currentSelected = 0;
+  final firstName = userName != null ? userName.split(' ')[0] : 'User';
+  final lastName = userName != null ? userName.split(' ')[1] : 'Name';
 
   @override
   Widget build(BuildContext context) {
@@ -27,21 +34,34 @@ class _NavigationPanelState extends State<NavigationPanel> {
             margin: EdgeInsets.only(top: 45, left: 0.0),
             child: Column(children: [
               Container(
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.all(5),
                 child: Row(
                   children: <Widget>[
-                    Card(
-                      child: Container(
-                        height: 60,
-                        width: 60,
-                        // child: ,
-                        decoration: BoxDecoration(border: Border.all()),
+                    RaisedButton(
+                      color: Colors.indigo.shade200,
+                      padding: EdgeInsets.all(20),
+                      child: Text(
+                        lastName != ''
+                            ? '${firstName.substring(0, 1)}${lastName.substring(0, 1)}'
+                            : '${firstName.substring(0, 2)}',
+                        style: TextStyle(
+                            fontSize: 40, fontWeight: FontWeight.bold),
                       ),
+                      onPressed: () {},
+                      shape: CircleBorder(),
                     ),
                     SizedBox(
-                      width: 30,
+                      width: 18,
                     ),
-                    Text(' Name')
+                    Text(
+                      lastName != ''
+                          ? (userName != null
+                              ? '$firstName\n$lastName'
+                              : 'Customer')
+                          : (userName != null ? '$firstName' : 'Customer'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
                   ],
                 ),
               ),
@@ -83,6 +103,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
                     leading: Icon(
                       _x[index].icon,
                       color: Colors.black,
+                      size: 30,
                     ),
                   ));
                 },

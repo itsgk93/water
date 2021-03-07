@@ -30,10 +30,7 @@ class _AddAddressState extends State<AddAddress> {
   @override
   void initState() {
     super.initState();
-    _controller1.text =
-        widget.id != null ? addressList[widget.id - 1]['address1'] : '';
-    _controller2.text =
-        widget.id != null ? addressList[widget.id - 1]['address2'] : '';
+    checkAddress();
     area = widget.id != null
         ? addressList[widget.id - 1]['area']
         : addressList[0]['area'];
@@ -42,6 +39,17 @@ class _AddAddressState extends State<AddAddress> {
   areaChange(val) {
     setState(() {
       area = val;
+    });
+  }
+
+  checkAddress() {
+    _controller1.text =
+        widget.id != null ? addressList[widget.id - 1]['address1'] : '';
+    _controller2.text =
+        widget.id != null ? addressList[widget.id - 1]['address2'] : '';
+    setState(() {
+      address1 = _controller1.text;
+      address2 = _controller2.text;
     });
   }
 
@@ -181,7 +189,7 @@ class _AddAddressState extends State<AddAddress> {
                     ),
                   ),
                 ])),
-        (address1 != '' && address2 != '')
+        address1 != ''
             ? Positioned(
                 bottom: 0,
                 height: 100,
@@ -200,6 +208,7 @@ class _AddAddressState extends State<AddAddress> {
                       } else {
                         addressList[widget.id - 1]['address1'] = address1;
                         addressList[widget.id - 1]['address2'] = address2;
+                        addressList[widget.id - 1]['area'] = area;
                       }
                       Navigator.pushReplacementNamed(context, 'address');
                     },

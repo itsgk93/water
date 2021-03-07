@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class VendorCard extends StatelessWidget {
-  final number;
-  VendorCard(this.number);
+  final vendorname;
+  final url;
+  final deliveryTime;
+  final ratingTotal;
+  final reviewCount;
+
+  VendorCard(this.vendorname, this.url, this.deliveryTime, this.ratingTotal,
+      this.reviewCount);
 
   @override
   Widget build(BuildContext context) {
-    String imgUrl = number == 1
-        ? 'assets/images/vendor.png'
-        : (number % 2 == 0
-            ? 'assets/images/vendor2.png'
-            : 'assets/images/vendor1.png');
-    // imgUrl = '';
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(context, 'products');
@@ -30,10 +30,12 @@ class VendorCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       child: Container(
                         width: 80,
+                        height: 80,
                         margin: EdgeInsets.all(10),
-                        child: Image.asset(
-                          imgUrl,
+                        child: Image.network(
+                          url,
                           height: 80,
+                          width: 80,
                         ),
                       ),
                     ),
@@ -46,12 +48,12 @@ class VendorCard extends StatelessWidget {
                         children: <Widget>[
                           Container(
                             child: Text(
-                              'Vendor $number',
+                              vendorname,
                               style: TextStyle(
-                                  fontSize: 20,
-                                  // fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
                                   color: Colors.black,
-                                  fontFamily: 'Carnas'),
+                                  fontFamily: ''),
                             ),
                           ),
                           SizedBox(
@@ -64,37 +66,43 @@ class VendorCard extends StatelessWidget {
                                 size: 15,
                                 color: Colors.grey.shade700,
                               ),
+                              SizedBox(
+                                width: 10,
+                              ),
                               Text(
-                                ' 4.0',
+                                ' ${double.parse((ratingTotal / reviewCount).toStringAsFixed(1))}',
                                 style: TextStyle(
                                     fontSize: 14, fontWeight: FontWeight.bold),
                               ),
                               Text(
-                                '  (10 Reviews)',
+                                '  ($reviewCount Reviews)',
                                 style: TextStyle(fontSize: 14),
                               ),
                             ],
                           ),
                           SizedBox(
-                            height: 15,
+                            height: 10,
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
-                              Text(
-                                '₹ 50 per bottle    ',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color: Colors.black,
-                                ),
-                              ),
+                              // Text(
+                              //   '₹ 50           ',
+                              //   style: TextStyle(
+                              //     fontSize: 15,
+                              //     color: Colors.black,
+                              //   ),
+                              // ),
                               Icon(
                                 Icons.fiber_manual_record,
-                                size: 10,
+                                size: 15,
                                 color: Colors.indigo.shade700,
                               ),
+                              SizedBox(
+                                width: 10,
+                              ),
                               Text(
-                                ' 30 min',
+                                ' $deliveryTime min',
                                 style: TextStyle(
                                     fontSize: 15, color: Colors.black),
                               ),

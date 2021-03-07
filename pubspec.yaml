@@ -15,12 +15,12 @@ package: com.app.water
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.1.0 <3.0.0"
+  sdk: ">=2.2.0 <3.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_svg: ^0.17.4
+  flutter_svg: ^0.19.3
   google_fonts: ^1.0.0
   gradient_text: ^1.0.2
   firebase_core: ^0.4.4+3
@@ -28,11 +28,18 @@ dependencies:
   cloud_firestore: ^0.13.5
   cupertino_icons: ^0.1.2
   place_picker: ^0.9.14
+  razorpay_flutter: ^1.2.1
+  fluttertoast: ^4.0.1
+  shared_preferences: ^0.5.6+1
+  mobx: ^0.3.8
+  flutter_mobx: ^0.3.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.7.5
+  build_runner: ^1.7.2
+  mobx_codegen: ^0.3.9
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,6 +68,7 @@ flutter:
     - assets/images/kinley.jpg
     - assets/images/jal.png
     - assets/images/local.png
+    - assets/images/comingsoon.png
 
   #  - images/a_dot_ham.jpeg
 

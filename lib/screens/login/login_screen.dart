@@ -93,21 +93,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         GradientText(
-                          'JAl',
+                          'PaaniG',
                           gradient: gradient,
                           style: TextStyle(
-                              fontSize: 42,
-                              shadows: [
-                                Shadow(
-                                    color: Colors.black26,
-                                    offset: Offset(0, 3),
-                                    blurRadius: 3)
-                              ],
-                              fontFamily: 'Carnas',
-                              fontWeight: FontWeight.bold),
+                            fontSize: 42,
+                            shadows: [
+                              Shadow(
+                                  color: Colors.black26,
+                                  offset: Offset(0, 3),
+                                  blurRadius: 3)
+                            ],
+                            fontFamily: 'Carnas',
+                          ),
                         ),
                         Text(
-                          'pura India piyega',
+                          'hai na paani easy',
                           style: GoogleFonts.ubuntu(
                               fontSize: 16,
                               color: Colors.black,
@@ -115,14 +115,15 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         SizedBox(height: 30.0),
                         Container(
-                          height: phoneSize < 1600
-                              ? MediaQuery.of(context).size.width * .45
-                              : MediaQuery.of(context).size.width * .6,
-                          child: Container(
-                              child: SvgPicture.asset(
-                            'assets/images/gallon1.svg',
-                          )),
-                        ),
+                            height: phoneSize < 1600
+                                ? MediaQuery.of(context).size.height * .20
+                                : MediaQuery.of(context).size.height * .3,
+                            child: Container(
+                                child: Image(
+                              width: MediaQuery.of(context).size.width,
+                              image: NetworkImage(
+                                  "https://firebasestorage.googleapis.com/v0/b/water-94881.appspot.com/o/icon.png?alt=media&token=0abd07d1-3703-4651-ab5d-862fd5af16e4"),
+                            ))),
                         SizedBox(
                           height: 25,
                         )
@@ -149,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Align(
                       alignment: Alignment.topLeft,
                       child: Text(
-                        'Get Started with Jal',
+                        'Get Started with PaaniG',
                         style: GoogleFonts.ubuntu(
                           fontSize: 20,
                           color: Colors.black,
@@ -181,10 +182,14 @@ class _LoginScreenState extends State<LoginScreen> {
                             decoration: InputDecoration(
                               hintText: 'Mobile',
                             ),
+                            maxLength: 10,
                             onChanged: (text) {
                               validateMobile(text);
 
                               // do hing with text
+                            },
+                            onFieldSubmitted: (text) {
+                              validateMobile(text);
                             },
                             textInputAction: TextInputAction.next,
 

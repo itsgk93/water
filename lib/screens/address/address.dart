@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:water/screens/address/addAddress.dart';
+import 'package:water/screens/address/addressField.dart';
 import 'package:water/utilities/data.dart';
 
 class Address extends StatefulWidget {
+  final bool fromMenu;
+  Address({this.fromMenu = true});
   @override
   _AddressState createState() => _AddressState();
 }
 
 class _AddressState extends State<Address> {
-  _showPopupMenu(Offset offset, num addressId) async {
+  int radioValue = defaultAddressId;
+  showPopupMenu(Offset offset, num addressId) async {
     double left = offset.dx;
     double top = offset.dy;
     await showMenu(
@@ -25,6 +29,7 @@ class _AddressState extends State<Address> {
               width: 80,
               child: FlatButton(
                 onPressed: () {
+                  Navigator.pop(context);
                   addAddressBottomSheet(context, addressId);
                 },
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -85,6 +90,12 @@ class _AddressState extends State<Address> {
     );
   }
 
+  addressChangeHandler(val) {
+    setState(() {
+      radioValue = val;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -112,127 +123,96 @@ class _AddressState extends State<Address> {
           ),
         ),
       ),
-      body: Column(
+      body: Stack(
         children: <Widget>[
           Container(
-            alignment: Alignment.center,
-            padding: EdgeInsets.all(20),
-            child: RaisedButton(
-              onPressed: () {
-                addAddressBottomSheet(context, null);
-              },
-              padding: EdgeInsets.fromLTRB(50, 10, 50, 10),
-              color: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18.0),
-                  side: BorderSide(color: Colors.blue.shade800, width: 2)),
-              child: Text(
-                'Add New Address',
-                style: TextStyle(
-                    fontSize: 16,
-                    // fontFamily: 'Carnas',
-                    color: Colors.blue.shade800,
-                    fontWeight: FontWeight.w700),
-              ),
+            // color: Colors.white,
+            child: Column(
+              children: <Widget>[
+                Container(
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(20),
+                  child: RaisedButton(
+                    onPressed: () {
+                      addAddressBottomSheet(context, null);
+                    },
+                    padding: EdgeInsets.fromLTRB(50, 10, 50, 10),
+                    color: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side:
+                            BorderSide(color: Colors.blue.shade800, width: 2)),
+                    child: Text(
+                      'Add New Address',
+                      style: TextStyle(
+                          fontSize: 16,
+                          // fontFamily: 'Carnas',
+                          color: Colors.blue.shade800,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+                Container(height: 20, color: Colors.black12),
+                Container(
+                  padding: EdgeInsets.fromLTRB(15, 15, 15, 5),
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'ADDRESS',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  ),
+                ),
+                Divider(
+                  color: Colors.black,
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.only(bottom: 200),
+                    shrinkWrap: false,
+                    primary: false,
+                    scrollDirection: Axis.vertical,
+                    children: addressList != null
+                        ? addressList
+                            .map<Widget>((x) {
+                              return AddressField(x, showPopupMenu, radioValue,
+                                  addressChangeHandler);
+                            })
+                            .where((child) => child != null)
+                            .toList()
+                        : null,
+                  ),
+                ),
+              ],
             ),
           ),
-          Container(height: 20, color: Colors.black12),
-          Container(
-            padding: EdgeInsets.fromLTRB(15, 15, 15, 5),
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'ADDRESS',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          Positioned(
+            height: 100,
+            bottom: 0,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: EdgeInsets.all(20),
+              child: RaisedButton(
+                  onPressed: () {
+                    defaultAddressId = radioValue;
+                    Navigator.of(context).pop();
+                  },
+                  child: Text(
+                    widget.fromMenu
+                        ? 'MAKE DEFAULT ADDRESS'
+                        : 'CONFIRM ADDRESS',
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 22),
+                  ),
+                  color: Colors.white,
+                  shape: StadiumBorder()),
+              decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.blue.shade900, Colors.blue.shade500])),
             ),
-          ),
-          Divider(
-            color: Colors.black,
-          ),
-          Expanded(
-            child: ListView(
-              // physics: AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.only(bottom: 200),
-              shrinkWrap: false,
-              primary: false,
-              scrollDirection: Axis.vertical,
-              children: addressList != null
-                  ? addressList
-                      .map<Widget>((x) {
-                        return Container(
-                          margin: EdgeInsets.only(bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: <Widget>[
-                              Container(
-                                width: MediaQuery.of(context).size.width - 50,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.only(
-                                    topRight: Radius.circular(20),
-                                    bottomRight: Radius.circular(20),
-                                  ),
-                                  child: Container(
-                                    color: Colors.black12,
-                                    padding: EdgeInsets.only(
-                                      top: 10,
-                                      left: 15,
-                                      right: 10,
-                                      bottom: 10,
-                                    ),
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: <Widget>[
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            Text(
-                                              x['address2'] != ''
-                                                  ? x['address1'] +
-                                                      ', ${x['address2']}'
-                                                  : x['address1'] + '',
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500),
-                                            ),
-                                            SizedBox(
-                                              height: 4,
-                                            ),
-                                            Text(
-                                              x['area'],
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500),
-                                            ),
-                                          ],
-                                        ),
-                                        GestureDetector(
-                                            onTapDown:
-                                                (TapDownDetails details) {
-                                              _showPopupMenu(
-                                                  details.globalPosition,
-                                                  x['id']);
-                                            },
-                                            child: Icon(
-                                              Icons.more_vert,
-                                              color: Colors.indigo.shade900,
-                                            ))
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      })
-                      .where((child) => child != null)
-                      .toList()
-                  : null,
-            ),
-          ),
+          )
         ],
       ),
     );

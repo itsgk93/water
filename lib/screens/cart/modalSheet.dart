@@ -1,35 +1,96 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:water/screens/cart/addressBar.dart';
 import 'package:water/screens/cart/cartItems.dart';
-// import 'package:water/screens/payment.dart';
+import 'package:water/screens/cart/order.dart';
 import 'package:water/utilities/data.dart';
 
-modalBottomSheetMenu(context) {
+modalBottomSheetMenu(context) async {
   int totalAmount = 0;
   int deliveryFee = 25;
   cartList.forEach((i) {
     totalAmount = totalAmount + (i['price'] * i['quantity']);
   });
-  showModalBottomSheet(
+  await showModalBottomSheet(
       elevation: 5,
       isScrollControlled: true,
       context: context,
       builder: (builder) {
-        return CartPage(totalAmount, deliveryFee);
+        return CartPage(totalAmount, deliveryFee, context);
       });
 }
 
 class CartPage extends StatefulWidget {
   final int totalAmount;
   final int deliveryFee;
-  CartPage(this.totalAmount, this.deliveryFee);
+  final newContext;
+  CartPage(this.totalAmount, this.deliveryFee, this.newContext);
 
   @override
   _CartPageState createState() => _CartPageState();
 }
 
 class _CartPageState extends State<CartPage> {
+  Razorpay _razorpay;
+
   bool radioValue = true;
+  String paymentKeyName = "PAY NOW";
+
+  @override
+  void initState() {
+    super.initState();
+    _razorpay = Razorpay();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _razorpay.clear();
+  }
+
+  void openCheckout() async {
+    var options = {
+      'key': 'rzp_test_G5M4Ln1NFwkK0Z',
+      'amount': widget.totalAmount * 100,
+      'name': 'Water Tech.',
+      'description': '',
+      'prefill': {
+        'contact': waterUser != null ? waterUser.phoneNumber : '8888888888',
+        'email': 'test@razorpay.com'
+      },
+      'external': {
+        'wallets': ['paytm']
+      }
+    };
+
+    try {
+      _razorpay.open(options);
+    } catch (e) {
+      debugPrint(e);
+    }
+  }
+
+  void _handlePaymentSuccess(PaymentSuccessResponse response) {
+    orderModalBottomSheetMenu(widget.newContext);
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) {
+    Fluttertoast.showToast(
+        msg: "ERROR: " + response.code.toString() + " - " + response.message,
+        timeInSecForIosWeb: 4);
+    setState(() {
+      paymentKeyName = "RETRY";
+    });
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    Fluttertoast.showToast(
+        msg: "EXTERNAL_WALLET: " + response.walletName, timeInSecForIosWeb: 4);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +144,7 @@ class _CartPageState extends State<CartPage> {
                             ),
                             Expanded(
                                 child: TextField(
-                              autofocus: true,
+                              // autofocus: true,
                               decoration: InputDecoration(
                                 hintText: "Any Instructions...",
                                 border: InputBorder.none,
@@ -242,14 +303,20 @@ class _CartPageState extends State<CartPage> {
                     RaisedButton(
                       padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
                       onPressed: () {
-                        Navigator.pushNamed(context, 'payment');
+                        // Navigator.pushNamed(context, 'payment');
+                        openCheckout();
+                        // orderModalBottomSheetMenu(context);
                       },
+                      color: Colors.white,
                       child: Container(
                         height: 30,
                         child: Center(
                           child: Text(
-                            'PLACE ORDER',
-                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            paymentKeyName,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600),
                           ),
                         ),
                       ),

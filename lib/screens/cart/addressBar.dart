@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:water/screens/address/address.dart';
+import 'package:water/utilities/data.dart';
 
-class AddressBar extends StatelessWidget {
+class AddressBar extends StatefulWidget {
+  @override
+  _AddressBarState createState() => _AddressBarState();
+}
+
+class _AddressBarState extends State<AddressBar> {
   @override
   Widget build(BuildContext context) {
+    String address = addressList[defaultAddressId - 1]['address1'] +
+        addressList[defaultAddressId - 1]['address2'];
+    String area = addressList[defaultAddressId - 1]['area'];
     return Container(
       height: 70,
       width: MediaQuery.of(context).size.width,
@@ -14,10 +24,11 @@ class AddressBar extends StatelessWidget {
             child: Column(
               children: <Widget>[
                 Container(
-                    margin: EdgeInsets.fromLTRB(15, 10, 0, 10),
+                    margin: EdgeInsets.fromLTRB(15, 10, 0, 5),
                     alignment: Alignment.centerLeft,
                     child: Text('DELIVERY AT',
-                        style: TextStyle(color: Colors.white))),
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w600))),
                 Container(
                   margin: EdgeInsets.only(left: 15),
                   child: Row(
@@ -30,8 +41,14 @@ class AddressBar extends StatelessWidget {
                       SizedBox(
                         width: 20,
                       ),
-                      Text('3189P, GF, Sector 46, Gurgaon',
-                          style: TextStyle(color: Colors.white))
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text('$address',
+                              style: TextStyle(color: Colors.white)),
+                          Text('$area', style: TextStyle(color: Colors.white)),
+                        ],
+                      )
                     ],
                   ),
                 )
@@ -40,6 +57,15 @@ class AddressBar extends StatelessWidget {
           ),
           Container(
             child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Address(
+                            fromMenu: false,
+                          )),
+                );
+              },
               child: Text(
                 'CHANGE',
                 style:

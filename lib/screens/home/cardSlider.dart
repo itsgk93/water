@@ -20,12 +20,12 @@ class CardSlider extends StatelessWidget {
                 child: Container(
                     decoration: BoxDecoration(
                         gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                             colors: [
                           Colors.blue.shade900,
-                          Colors.blue.shade700,
-                          Colors.blue.shade400
+                          Colors.indigo.shade600,
+                          Colors.teal.shade400
                         ])),
                     child: Center(
                         child: Column(
@@ -38,20 +38,6 @@ class CardSlider extends StatelessWidget {
                               color: Colors.white,
                               fontWeight: FontWeight.normal),
                         ),
-                        // Text(
-                        //   'Purified water ',
-                        //   style: TextStyle(
-                        //       fontSize: 20,
-                        //       color: Colors.white,
-                        //       fontWeight: FontWeight.bold),
-                        // ),
-                        // Text(
-                        //   'Delivery in hours..',
-                        //   style: TextStyle(
-                        //       fontSize: 20,
-                        //       color: Colors.white,
-                        //       fontWeight: FontWeight.bold),
-                        // ),
                       ],
                     ))),
               ),
@@ -71,8 +57,8 @@ class CardSlider extends StatelessWidget {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                          Colors.pink.shade900,
-                          Colors.pink.shade700,
+                          Colors.amber.shade900,
+                          Colors.deepOrange.shade400,
                           Colors.pink.shade400
                         ])),
                     child: Center(child: Text('Home'))),
@@ -90,12 +76,14 @@ class CardSlider extends StatelessWidget {
                 child: Container(
                     decoration: BoxDecoration(
                         gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                             colors: [
-                          Colors.deepOrange.shade900,
-                          Colors.deepOrange.shade700,
-                          Colors.deepOrange.shade400
+                          Colors.purple,
+                          // Colors.pink,
+                          Colors.blue.shade800,
+                          Colors.pink.shade300,
+                          Colors.deepOrange.shade500
                         ])),
                     child: Center(child: Text('Home'))),
               ),

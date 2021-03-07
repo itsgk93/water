@@ -1,9 +1,12 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 String mobileNo;
+String userName;
 
 List products = [
   {
     "itemName": 'Bisleri',
-    "price": 80,
+    "price": 10,
     "url": 'assets/images/bisleri.jpg',
     "quantity": 0
   },
@@ -69,3 +72,7 @@ List addressList = [
     'area': 'Sec 46 (Jal Vihar) Gurgaon'
   }
 ];
+
+var defaultAddressId = 1;
+
+FirebaseUser waterUser;
